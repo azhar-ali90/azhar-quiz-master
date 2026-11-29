@@ -1,0 +1,6 @@
+# The Lovable TanStack Start config builds with Nitro, which auto-detects
+# Netlify and emits static assets to `dist` and the SSR function to
+# `.netlify/functions-internal`. Publish `dist` (not `dist/client`).
+[build]
+  command = "bun run build"
+  publish = "dist"
