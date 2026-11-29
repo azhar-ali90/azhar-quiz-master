@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Toaster } from "@/components/ui/sonner";
+import { Trophy, Code2 } from "lucide-react";
 
 function NotFoundComponent() {
   return (
@@ -75,25 +77,40 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Azhar Quiz Master" },
+      {
+        name: "description",
+        content: "Interactive Web Development Quiz App on HTML, CSS, and JavaScript by Azhar Ali.",
+      },
+      { name: "author", content: "Azhar Ali" },
+      { property: "og:title", content: "Azhar Quiz Master" },
+      {
+        property: "og:description",
+        content: "Interactive Web Development Quiz App on HTML, CSS, and JavaScript by Azhar Ali.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
+      },
+      {
+        rel: "preconnect",
+        href: "https://fonts.googleapis.com",
+      },
+      {
+        rel: "preconnect",
+        href: "https://fonts.gstatic.com",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
@@ -123,8 +140,46 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div className="flex min-h-screen flex-col bg-background text-foreground">
+        <header className="quiz-navy-band border-b border-navy-foreground/10">
+          <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
+            <Link to="/" className="flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-navy-foreground">
+              <span className="flex size-9 items-center justify-center rounded-lg bg-brand text-brand-foreground">
+                <Code2 className="size-5" aria-hidden="true" />
+              </span>
+              <span>Azhar Quiz Master</span>
+            </Link>
+            <nav className="flex items-center gap-2">
+              <Link
+                to="/"
+                activeProps={{ className: "bg-navy-foreground/15 text-navy-foreground" }}
+                inactiveProps={{ className: "text-navy-foreground/80 hover:bg-navy-foreground/10 hover:text-navy-foreground" }}
+                className="rounded-lg px-3 py-1.5 text-sm font-medium transition-colors"
+              >
+                Quiz
+              </Link>
+              <Link
+                to="/leaderboard"
+                activeProps={{ className: "bg-navy-foreground/15 text-navy-foreground" }}
+                inactiveProps={{ className: "text-navy-foreground/80 hover:bg-navy-foreground/10 hover:text-navy-foreground" }}
+                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors"
+              >
+                <Trophy className="size-4" aria-hidden="true" />
+                Leaderboard
+              </Link>
+            </nav>
+          </div>
+        </header>
+
+        <main className="flex-1">
+          <Outlet />
+        </main>
+
+        <footer className="border-t border-border bg-card py-4 text-center text-xs text-muted-foreground">
+          Azhar Quiz Master &middot; Created by Azhar Ali
+        </footer>
+      </div>
+      <Toaster />
     </QueryClientProvider>
   );
 }
